@@ -30,7 +30,6 @@ void AddSC_custom_travel_portals();
 void AddSC_npc_capstone_gear_vendor();
 void AddSC_npc_cinder_sigil_vendor();
 void AddSC_npc_dungeon_teleporter();
-void AddSC_npc_league_progress();
 void AddSC_npc_season_advisor();
 void AddSC_npc_training_hall();
 void AddSC_npc_training_hall_window();
@@ -53,7 +52,6 @@ void AddCustomScripts()
     AddSC_npc_capstone_gear_vendor();
     AddSC_npc_cinder_sigil_vendor();
     AddSC_npc_dungeon_teleporter();
-    AddSC_npc_league_progress();
     AddSC_npc_season_advisor();
     AddSC_npc_training_hall();
     AddSC_npc_training_hall_window();

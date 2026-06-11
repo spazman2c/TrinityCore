@@ -28,6 +28,28 @@
 #include "WorldPacket.h"
 #include "WorldSession.h"
 
+namespace
+{
+constexpr uint32 NightScapeSeasonOneRfcLfgDungeonId = 4;
+
+uint8 FilterNightScapeLfgRoles(Player* player, uint32 roles)
+{
+    if (!player)
+        return lfg::PLAYER_ROLE_NONE;
+
+    roles &= lfg::PLAYER_ROLE_ANY;
+    if (!(lfg::LfgRoleClasses::TANK & player->GetClassMask()))
+        roles &= ~lfg::PLAYER_ROLE_TANK;
+    if (!(lfg::LfgRoleClasses::HEALER & player->GetClassMask()))
+        roles &= ~lfg::PLAYER_ROLE_HEALER;
+
+    if (!(roles & (lfg::PLAYER_ROLE_TANK | lfg::PLAYER_ROLE_HEALER | lfg::PLAYER_ROLE_DAMAGE)))
+        roles = lfg::PLAYER_ROLE_DAMAGE;
+
+    return uint8(roles);
+}
+}
+
 void BuildPlayerLockDungeonBlock(WorldPacket& data, lfg::LfgLockMap const& lock)
 {
     data << uint32(lock.size());                           // Size of lock dungeons
@@ -57,20 +79,17 @@ void WorldSession::HandleLfgJoinOpcode(WorldPackets::LFG::LFGJoin& packet)
 
     if (packet.Slots.empty())
     {
-        TC_LOG_DEBUG("lfg", "CMSG_LFG_JOIN {} no dungeons selected", GetPlayerInfo());
-        return;
+        TC_LOG_DEBUG("lfg", "CMSG_LFG_JOIN {} no dungeons selected; hardcoding to Season 1 RFC", GetPlayerInfo());
     }
 
     lfg::LfgDungeonSet newDungeons;
-    for (uint32 slot : packet.Slots)
-    {
-        uint32 dungeon = slot & 0x00FFFFFF;                             // remove the type from the dungeon entry
-        if (sLFGDungeonStore.LookupEntry(dungeon))
-            newDungeons.insert(dungeon);
-    }
+    newDungeons.insert(NightScapeSeasonOneRfcLfgDungeonId);
+    packet.Roles = FilterNightScapeLfgRoles(GetPlayer(), packet.Roles);
+    packet.Comment = "Season 1 RFC";
 
-    TC_LOG_DEBUG("lfg", "CMSG_LFG_JOIN {} roles: {}, Dungeons: {}, Comment: {}",
-                 GetPlayerInfo(), packet.Roles, newDungeons.size(), packet.Comment);
+    TC_LOG_DEBUG("lfg", "CMSG_LFG_JOIN {} hardcoded to Season 1 RFC, roles: {}, requested slots: {}",
+                 GetPlayerInfo(), packet.Roles, packet.Slots.size());
+    GetPlayer()->GetSession()->SendNotification("Season 1 LFG is hardcoded to Ragefire Chasm.");
 
     sLFGMgr->JoinLfg(GetPlayer(), uint8(packet.Roles), newDungeons, packet.Comment);
 }

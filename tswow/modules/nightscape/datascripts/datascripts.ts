@@ -1,5 +1,5 @@
 import { SQL } from "wow/wotlk";
-import { HUB_NPCS, NPC_FLAG_GOSSIP, NPC_TEXTS, VERIFIED_BUILD } from "../shared/module-menus";
+import { HUB_NPCS, HUB_NPC_SPAWNS, NPC_FLAG_GOSSIP, NPC_TEXTS, VERIFIED_BUILD } from "../shared/module-menus";
 
 function ensureNpcText(id: number): any {
     let row = SQL.npc_text.query({ ID: id });
@@ -23,6 +23,15 @@ function ensureCreatureTemplate(entry: number): any {
     let row = SQL.creature_template.query({ entry });
     if (!row) {
         row = SQL.creature_template.add(entry);
+    }
+
+    return row;
+}
+
+function ensureCreatureSpawn(guid: number): any {
+    let row = SQL.creature.query({ guid });
+    if (!row) {
+        row = SQL.creature.add(guid);
     }
 
     return row;
@@ -70,6 +79,35 @@ for (let i = 0; i < HUB_NPCS.length; ++i) {
         .ExperienceModifier.set(1)
         .RegenHealth.set(1)
         .flags_extra.set(2)
+        .ScriptName.set("")
+        .VerifiedBuild.set(VERIFIED_BUILD);
+}
+
+for (let i = 0; i < HUB_NPC_SPAWNS.length; ++i) {
+    const spawn = HUB_NPC_SPAWNS[i];
+
+    ensureCreatureSpawn(spawn.guid)
+        .id.set(spawn.entry)
+        .map.set(spawn.map)
+        .zoneId.set(spawn.zoneId)
+        .areaId.set(spawn.areaId)
+        .spawnMask.set(1)
+        .phaseMask.set(1)
+        .modelid.set(0)
+        .equipment_id.set(0)
+        .position_x.set(spawn.x)
+        .position_y.set(spawn.y)
+        .position_z.set(spawn.z)
+        .orientation.set(spawn.o)
+        .spawntimesecs.set(300)
+        .wander_distance.set(0)
+        .currentwaypoint.set(0)
+        .curhealth.set(1)
+        .curmana.set(0)
+        .MovementType.set(0)
+        .npcflag.set(NPC_FLAG_GOSSIP)
+        .unit_flags.set(768)
+        .dynamicflags.set(0)
         .ScriptName.set("")
         .VerifiedBuild.set(VERIFIED_BUILD);
 }

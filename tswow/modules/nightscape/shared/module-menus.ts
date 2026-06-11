@@ -6,8 +6,10 @@ export const NPC_FLAG_GOSSIP = 1;
 export const GOSSIP_ACTION_INFO_DEF = 1000;
 export const GOSSIP_TEXT_DEFAULT = 68;
 export const GOSSIP_TEXT_TRAINING_HALL = 910010;
+export const GOSSIP_TEXT_LEAGUE = 910011;
 export const GOSSIP_MENU_HUB = 58000;
 export const GOSSIP_MENU_TRAINING_HALL = 58001;
+export const GOSSIP_MENU_LEAGUE = 58002;
 
 export const enum MenuAction {
     Close = 1000,
@@ -37,6 +39,20 @@ export const enum TeleporterAction {
     InfoBase = 2000,
 }
 
+export const enum LeagueAction {
+    Overview = 1001,
+    Ladder = 1002,
+    Dungeons = 1003,
+    Capstones = 1004,
+    Rewards = 1005,
+    Currency = 1006,
+    Leaderboard = 1007,
+    Recent = 1008,
+    Queue = 1009,
+    Back = 1010,
+    Close = 1011,
+}
+
 export const enum RoleCode {
     None = 0,
     Tank = 1,
@@ -50,6 +66,7 @@ export const NPC = {
     DungeonTeleporter: 43283,
     StartHereAdvisor: 43284,
     CapstoneGearArmory: 43285,
+    LeagueSteward: 43287,
     CinderSigilVendor: 43288,
     TrainingHallGuide: 43290,
     QueueSteward: 43291,
@@ -85,6 +102,15 @@ export const HUB_NPCS: HubNpcDefinition[] = [
         level: 60,
     },
     {
+        entry: NPC.LeagueSteward,
+        model: 1470,
+        name: "League Steward",
+        subname: "Season Progress",
+        gossipMenu: GOSSIP_MENU_LEAGUE,
+        gossipText: GOSSIP_TEXT_LEAGUE,
+        level: 60,
+    },
+    {
         entry: NPC.TrainingHallGuide,
         model: 12672,
         name: "Training Hall Guide",
@@ -113,6 +139,47 @@ export const NPC_TEXTS: NpcTextDefinition[] = [
     {
         id: GOSSIP_TEXT_TRAINING_HALL,
         text: "Welcome to the Training Hall, $n.$B$BStart with the Advisor and Guide, then save a role with the Queue Steward. Try the role station, use the Capstone Trial dummy lane for key-level checks, use matchmaking commands or the Dungeon Teleporter, and clear Ragefire Chasm.$B$BThe realm remembers your role per character, so once you set it here the rest of the dungeon platform can use it.",
+    },
+    {
+        id: GOSSIP_TEXT_LEAGUE,
+        text: "Season 1: Founding Trials$B$BThis steward is powered by the NightScape TS Wow module. Review your current league, unlock path, dungeons, capstones, rewards, currency, leaderboards, and recent runs here.$B$BThe Y key remains the normal Achievements keybind.",
+    },
+];
+
+export type HubNpcSpawnDefinition = {
+    guid: number;
+    entry: number;
+    map: number;
+    zoneId: number;
+    areaId: number;
+    x: number;
+    y: number;
+    z: number;
+    o: number;
+};
+
+export const HUB_NPC_SPAWNS: HubNpcSpawnDefinition[] = [
+    {
+        guid: 1022860,
+        entry: NPC.LeagueSteward,
+        map: 0,
+        zoneId: 12,
+        areaId: 12,
+        x: -8219.15,
+        y: -152.5,
+        z: 235.735,
+        o: 1.2,
+    },
+    {
+        guid: 1022861,
+        entry: NPC.LeagueSteward,
+        map: 1,
+        zoneId: 14,
+        areaId: 14,
+        x: 2154.9,
+        y: -5211.85,
+        z: 251.285,
+        o: 5.1,
     },
 ];
 

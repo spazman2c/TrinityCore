@@ -17,9 +17,6 @@
 #include "ScriptMgr.h"
 #include "Player.h"
 #include "ScriptedCreature.h"
-#include "ScriptedGossip.h"
-
-void PSXOpenLeaguePanel(Player* player);
 
 class npc_league_progress : public CreatureScript
 {
@@ -30,11 +27,12 @@ public:
     {
         npc_league_progressAI(Creature* creature) : ScriptedAI(creature) { }
 
-        bool OnGossipHello(Player* player) override
+        bool OnGossipHello(Player* /*player*/) override
         {
-            PSXOpenLeaguePanel(player);
-            CloseGossipMenuFor(player);
-            return true;
+            // The League Steward is owned by the NightScape TSWoW module.
+            // Returning false lets DB/TSWoW gossip own the interaction if this
+            // legacy script name is ever left on a creature template.
+            return false;
         }
     };
 
