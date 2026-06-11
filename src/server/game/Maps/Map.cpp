@@ -19,6 +19,7 @@
 #include "Battleground.h"
 #include "CellImpl.h"
 #include "ChatPackets.h"
+#include "Config.h"
 #include "DatabaseEnv.h"
 #include "DisableMgr.h"
 #include "DynamicTree.h"
@@ -65,6 +66,24 @@ static uint16 const holetab_v[4] = { 0x000F, 0x00F0, 0x0F00, 0xF000 };
 #define DEFAULT_GRID_EXPIRY     300
 #define MAX_GRID_LOAD_TIME      50
 #define MAX_CREATURE_ATTACK_RADIUS  (45.0f * sWorld->getRate(RATE_CREATURE_AGGRO))
+
+namespace
+{
+bool IsPrivateServerXTrainingHallArea(uint32 mapId, float x, float y, float z)
+{
+    uint32 const areaId = sConfigMgr->GetIntDefault("PrivateServerX.TrainingHall.AreaId", 910014);
+    if (!areaId)
+        return false;
+
+    return mapId == uint32(sConfigMgr->GetIntDefault("PrivateServerX.TrainingHall.Map", 1))
+        && x >= sConfigMgr->GetFloatDefault("PrivateServerX.TrainingHall.MinX", 2110.0f)
+        && x <= sConfigMgr->GetFloatDefault("PrivateServerX.TrainingHall.MaxX", 2235.0f)
+        && y >= sConfigMgr->GetFloatDefault("PrivateServerX.TrainingHall.MinY", -5285.0f)
+        && y <= sConfigMgr->GetFloatDefault("PrivateServerX.TrainingHall.MaxY", -5150.0f)
+        && z >= sConfigMgr->GetFloatDefault("PrivateServerX.TrainingHall.MinZ", 235.0f)
+        && z <= sConfigMgr->GetFloatDefault("PrivateServerX.TrainingHall.MaxZ", 275.0f);
+}
+}
 
 GridState* si_GridStates[MAX_GRID_STATE];
 
@@ -2580,6 +2599,9 @@ bool Map::GetAreaInfo(uint32 phaseMask, float x, float y, float z, uint32& flags
 
 uint32 Map::GetAreaId(uint32 phaseMask, float x, float y, float z) const
 {
+    if (IsPrivateServerXTrainingHallArea(GetId(), x, y, z))
+        return sConfigMgr->GetIntDefault("PrivateServerX.TrainingHall.AreaId", 910014);
+
     uint32 mogpFlags;
     int32 adtId, rootId, groupId;
     float vmapZ = z;

@@ -21,6 +21,7 @@
 #include "CellImpl.h"
 #include "CinematicMgr.h"
 #include "Common.h"
+#include "Config.h"
 #include "Creature.h"
 #include "GameTime.h"
 #include "GridNotifiersImpl.h"
@@ -1549,6 +1550,18 @@ bool WorldObject::CanSeeOrDetect(WorldObject const* obj, bool implicitDetect, bo
     if (this == obj)
         return true;
 
+    if (GameObject const* gameObject = obj->ToGameObject())
+    {
+        if (uint32 const ghostWallEntry = sConfigMgr->GetIntDefault("PrivateServerX.GhostWall.Entry", 180322))
+        {
+            if (gameObject->GetEntry() == ghostWallEntry)
+            {
+                if (Player const* player = ToPlayer(); !player || !player->IsGameMaster())
+                    return false;
+            }
+        }
+    }
+
     if (obj->IsNeverVisible(implicitDetect) || CanNeverSee(obj))
         return false;
 
@@ -2696,6 +2709,10 @@ ReputationRank WorldObject::GetReactionTo(WorldObject const* target) const
             {
                 // always friendly to other unit controlled by player, or to the player himself
                 if (selfPlayerOwner == targetPlayerOwner)
+                    return REP_FRIENDLY;
+
+                if (sWorld->getBoolConfig(CONFIG_CROSS_FACTION_DISABLE_PLAYER_COMBAT) &&
+                    selfPlayerOwner->GetTeamId() != targetPlayerOwner->GetTeamId())
                     return REP_FRIENDLY;
 
                 // duel - always hostile to opponent

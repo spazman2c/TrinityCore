@@ -1,0 +1,3 @@
+DELETE FROM `creature_template` WHERE `entry` = 43283;
+INSERT INTO `creature_template` (`entry`, `modelid1`, `name`, `subname`, `gossip_menu_id`, `minlevel`, `maxlevel`, `faction`, `npcflag`, `speed_walk`, `speed_run`, `scale`, `BaseAttackTime`, `RangeAttackTime`, `unit_class`, `unit_flags`, `type`, `HealthModifier`, `ManaModifier`, `ArmorModifier`, `DamageModifier`, `ExperienceModifier`, `RegenHealth`, `flags_extra`, `ScriptName`, `VerifiedBuild`) VALUES
+(43283, 1470, 'Dungeon Teleporter', 'Private Server X', 0, 80, 80, 35, 1, 1, 1.14286, 1, 2000, 2000, 1, 768, 7, 1, 1, 1, 1, 1, 1, 2, 'npc_dungeon_teleporter', 0);

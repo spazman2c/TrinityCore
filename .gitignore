@@ -23,3 +23,7 @@ nbproject/*
 cmake-build-*/
 .vs
 *.user
+.env
+.env.*
+!.env.example
+.tswow/

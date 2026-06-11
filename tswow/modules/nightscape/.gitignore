@@ -1,0 +1,23 @@
+# TSWoW-generated files
+build/
+DBFilesClient/
+global.d.ts
+tsconfig.json
+.swcrc
+Crashes/
+logs/
+Server.log
+DBErrors.log
+*.conf.dist
+*_backup/
+
+# Extracted/generated dataset data
+**/datasets/*/dbc_source/
+**/datasets/*/dbc/
+**/datasets/*/maps/
+**/datasets/*/mmaps/
+**/datasets/*/vmaps/
+**/datasets/*/Buildings/
+**/datasets/*/Cameras/
+**/datasets/*/luaxml/
+**/datasets/*/luaxml_source/

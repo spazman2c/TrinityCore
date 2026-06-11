@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS `dl_pending_capstone_refunds` (
+  `refund_id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `run_id` BIGINT UNSIGNED NOT NULL,
+  `account_id` INT UNSIGNED NOT NULL,
+  `character_guid` INT UNSIGNED NOT NULL,
+  `season_id` INT UNSIGNED NOT NULL,
+  `dungeon_id` INT UNSIGNED NOT NULL,
+  `map_id` SMALLINT UNSIGNED NOT NULL,
+  `instance_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `capstone_tier` INT UNSIGNED NOT NULL,
+  `item_entry` INT UNSIGNED NOT NULL,
+  `item_name` VARCHAR(128) NOT NULL DEFAULT '',
+  `status` VARCHAR(16) NOT NULL DEFAULT 'pending',
+  `reason` VARCHAR(64) NOT NULL DEFAULT '',
+  `delivery_method` VARCHAR(24) DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `resolved_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`refund_id`),
+  UNIQUE KEY `uk_dl_pending_capstone_refund_run_owner` (`run_id`, `character_guid`, `item_entry`),
+  KEY `idx_dl_pending_capstone_refunds_pending` (`status`, `character_guid`),
+  KEY `idx_dl_pending_capstone_refunds_run` (`run_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

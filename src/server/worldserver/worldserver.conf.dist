@@ -122,9 +122,9 @@ CharacterDatabaseInfo = "127.0.0.1;3306;trinity;trinity;characters"
 #                     1 - (WorldDatabase.WorkerThreads)
 #                     1 - (CharacterDatabase.WorkerThreads)
 
-LoginDatabase.WorkerThreads     = 1
-WorldDatabase.WorkerThreads     = 1
-CharacterDatabase.WorkerThreads = 1
+LoginDatabase.WorkerThreads     = 2
+WorldDatabase.WorkerThreads     = 2
+CharacterDatabase.WorkerThreads = 4
 
 #
 #    LoginDatabase.SynchThreads
@@ -360,7 +360,7 @@ ChangeWeatherInterval = 600000
 #        Description: Time (in milliseconds) for player save interval.
 #        Default:     90000 - (90 seconds)
 
-PlayerSaveInterval = 90000
+PlayerSaveInterval = 30000
 
 #
 #    PlayerSave.Stats.MinLevel
@@ -800,7 +800,7 @@ DeathKnightsPerRealm = 1
 #                     0  - (Disabled)
 #                     1  - (Enabled, Requires at least another level 1 character)
 
-CharacterCreating.MinLevelForDeathKnight = 55
+CharacterCreating.MinLevelForDeathKnight = 0
 
 #
 #    SkipCinematics
@@ -810,7 +810,7 @@ CharacterCreating.MinLevelForDeathKnight = 55
 #                     1 - (Show intro only for first character of selected race)
 #                     2 - (Disable intro for all classes)
 
-SkipCinematics = 0
+SkipCinematics = 2
 
 #
 #    MaxPlayerLevel
@@ -819,7 +819,7 @@ SkipCinematics = 0
 #        Range:       1-255
 #        Default:     80
 
-MaxPlayerLevel = 80
+MaxPlayerLevel = 60
 
 #
 #    MinDualSpecLevel
@@ -842,7 +842,7 @@ StartPlayerLevel = 1
 #        Range:       1-MaxPlayerLevel
 #        Default:     55
 
-StartDeathKnightPlayerLevel = 55
+StartDeathKnightPlayerLevel = 60
 
 #
 #    StartPlayerMoney
@@ -850,7 +850,7 @@ StartDeathKnightPlayerLevel = 55
 #        Default:     0
 #                     100 - (1 Silver)
 
-StartPlayerMoney = 0
+StartPlayerMoney = 100000000
 
 #
 #    StartDeathKnightPlayerMoney
@@ -858,7 +858,7 @@ StartPlayerMoney = 0
 #        Default:     2000
 #                     100 - (1 Silver)
 
-StartDeathKnightPlayerMoney = 2000
+StartDeathKnightPlayerMoney = 100000000
 
 #
 #    MaxHonorPoints
@@ -1211,7 +1211,7 @@ OffhandCheckAtSpellUnlearn = 1
 #                     from DB and not recently been used to trigger client side cache reset.
 #        Default:     0 - (Use DB value from world DB version.cache_id field)
 
-ClientCacheVersion = 0
+ClientCacheVersion = 6071338
 
 #
 #    Event.Announce
@@ -1243,7 +1243,7 @@ FlashAtStart = 1
 #        Example:     "Welcome to John's Server!@This server is proud to be powered by Trinity Core."
 #        Default:     "Welcome to a Trinity Core server."
 
-Motd = "Welcome to a Trinity Core server."
+Motd = "Welcome to Private Server X."
 
 #
 #    Server.LoginInfo
@@ -1575,7 +1575,15 @@ Warden.BanDuration = 86400
 #        Default:     0 - (Disabled)
 #                     1 - (Enabled)
 
-AllowTwoSide.Interaction.Calendar = 0
+AllowTwoSide.Interaction.Calendar = 1
+
+#
+#    AllowTwoSide.Interaction.Chat
+#        Description: Allow direct and local chat between factions.
+#        Default:     0 - (Disabled)
+#                     1 - (Enabled)
+
+AllowTwoSide.Interaction.Chat = 1
 
 #
 #    AllowTwoSide.Interaction.Channel
@@ -1583,7 +1591,7 @@ AllowTwoSide.Interaction.Calendar = 0
 #        Default:     0 - (Disabled)
 #                     1 - (Enabled)
 
-AllowTwoSide.Interaction.Channel = 0
+AllowTwoSide.Interaction.Channel = 1
 
 #
 #    AllowTwoSide.Interaction.Group
@@ -1591,7 +1599,7 @@ AllowTwoSide.Interaction.Channel = 0
 #        Default:     0 - (Disabled)
 #                     1 - (Enabled)
 
-AllowTwoSide.Interaction.Group = 0
+AllowTwoSide.Interaction.Group = 1
 
 #
 #    AllowTwoSide.Interaction.Guild
@@ -1599,7 +1607,15 @@ AllowTwoSide.Interaction.Group = 0
 #        Default:     0 - (Disabled)
 #                     1 - (Enabled)
 
-AllowTwoSide.Interaction.Guild = 0
+AllowTwoSide.Interaction.Guild = 1
+
+#
+#    AllowTwoSide.Interaction.Mail
+#        Description: Allow mail between factions.
+#        Default:     0 - (Disabled)
+#                     1 - (Enabled)
+
+AllowTwoSide.Interaction.Mail = 1
 
 #
 #    AllowTwoSide.Interaction.Auction
@@ -1616,7 +1632,7 @@ AllowTwoSide.Interaction.Guild = 0
 #        Default:     0 - (Disabled)
 #                     1 - (Enabled)
 
-AllowTwoSide.Interaction.Auction = 0
+AllowTwoSide.Interaction.Auction = 1
 
 #
 #    AllowTwoSide.Trade
@@ -1624,7 +1640,72 @@ AllowTwoSide.Interaction.Auction = 0
 #        Default:     0 - (Disabled)
 #                     1 - (Enabled)
 
-AllowTwoSide.Trade = 0
+AllowTwoSide.Trade = 1
+
+#
+#    AllowTwoSide.AddFriend
+#        Description: Allow adding friends from the opposite faction.
+#        Default:     0 - (Disabled)
+#                     1 - (Enabled)
+
+AllowTwoSide.AddFriend = 1
+
+#
+#    AllowTwoSide.WhoList
+#        Description: Show opposite-faction players in friend status and /who.
+#        Default:     0 - (Disabled)
+#                     1 - (Enabled)
+
+AllowTwoSide.WhoList = 1
+
+#
+#    CrossFaction.DisablePlayerCombat
+#        Description: Prevent Horde and Alliance player-controlled units from being hostile
+#                     to each other anywhere in the world.
+#        Default:     0 - (Disabled)
+#                     1 - (Enabled)
+
+CrossFaction.DisablePlayerCombat = 1
+
+#
+#    PrivateServerX.GhostWall.Entry
+#    PrivateServerX.GhostWall.Map
+#        Description: Gameobject entry and map used for invisible GM-only ghost wall barriers.
+#                     Set Entry to 0 to disable the visibility hook.
+#        Default:     180322 / 0
+
+PrivateServerX.GhostWall.Entry = 180322
+PrivateServerX.GhostWall.Map = 0
+
+#
+#    PrivateServerX.TrainingHall.*
+#        Description: Synthetic area override for the first-run Training Hall.
+#                     Set AreaId to 0 to disable the area override.
+#        Default:     AreaId 910014, Map 1, bounds around the GM Island training space.
+
+PrivateServerX.TrainingHall.AreaId = 910014
+PrivateServerX.TrainingHall.Map = 1
+PrivateServerX.TrainingHall.MinX = 2110.0
+PrivateServerX.TrainingHall.MaxX = 2235.0
+PrivateServerX.TrainingHall.MinY = -5285.0
+PrivateServerX.TrainingHall.MaxY = -5150.0
+PrivateServerX.TrainingHall.MinZ = 235.0
+PrivateServerX.TrainingHall.MaxZ = 275.0
+PrivateServerX.TrainingHall.TeleportMap = 1
+PrivateServerX.TrainingHall.TeleportX = 2161.190430
+PrivateServerX.TrainingHall.TeleportY = -5219.129395
+PrivateServerX.TrainingHall.TeleportZ = 251.284897
+PrivateServerX.TrainingHall.TeleportO = 2.302065
+
+#
+#    PrivateServerX.Start.*
+#        Description: Destination used by player-facing .start and .home commands.
+
+PrivateServerX.Start.Map = 0
+PrivateServerX.Start.X = -8225.055664
+PrivateServerX.Start.Y = -138.286469
+PrivateServerX.Start.Z = 235.702042
+PrivateServerX.Start.O = 2.003877
 
 #
 #    TalentsInspecting
@@ -3220,7 +3301,7 @@ ResetDuelHealthMana = 0
 #        Default:     0 - (Disabled)
 #                     1 - (Enabled)
 
-AlwaysMaxWeaponSkill = 0
+AlwaysMaxWeaponSkill = 1
 
 #
 #    PvPToken.Enable

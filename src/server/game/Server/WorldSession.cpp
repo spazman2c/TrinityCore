@@ -919,7 +919,11 @@ bool WorldSession::UpdateAndCheckInstanceCount(uint32 instanceId)
 {
     UpdateInstanceEnterTimes();
 
-    if (_instanceResetTimes.size() < sWorld->getIntConfig(CONFIG_MAX_INSTANCES_PER_HOUR))
+    uint32 maxInstancesPerHour = sWorld->getIntConfig(CONFIG_MAX_INSTANCES_PER_HOUR);
+    if (!maxInstancesPerHour)
+        return true;
+
+    if (_instanceResetTimes.size() < maxInstancesPerHour)
         return true;
 
     if (instanceId == 0)
